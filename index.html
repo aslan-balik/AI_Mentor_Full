@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Mentor</title>
+<style>
+  :root {
+    --mutlu-bg: #FFEE93; --mutlu-card: #FFF8C6;
+    --uzgun-bg: #A3AED0; --uzgun-card: #C8D0E7;
+    --yorgun-bg: #B1A7A6; --yorgun-card: #D8CFCF;
+    --motive-bg: #FFAD60; --motive-card: #FFD9A6;
+    --stresli-bg: #E57373; --stresli-card: #F9BDBD;
+    --huzurlu-bg: #88D9E6; --huzurlu-card: #C7F0FA;
+    --merakli-bg: #C790E3; --merakli-card: #E5C8F3;
+    --neseli-bg: #FFD166; --neseli-card: #FFE8A1;
+    --sakin-bg: #A8D5BA; --sakin-card: #D4EAD7;
+  }
+
+  * { box-sizing:border-box; margin:0; padding:0; font-family:sans-serif; }
+  body { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; transition:background 0.5s; padding:20px; }
+  h1 { margin-bottom:20px; text-align:center; }
+  form { display:flex; flex-direction:column; width:320px; gap:15px; }
+  input, select, button { padding:10px; border-radius:8px; border:none; font-size:1rem; }
+  button { cursor:pointer; background:#6C63FF; color:#fff; font-weight:bold; transition:0.3s; }
+  button:hover { background:#5751d3; }
+  .response-card { margin-top:20px; padding:20px; border-radius:15px; width:350px; backdrop-filter: blur(10px); box-shadow:0 8px 20px rgba(0,0,0,0.2); transition:background 0.5s, color 0.5s; font-size:1rem; }
+</style>
+</head>
+<body>
+
+<h1>🌈 AI Mentor</h1>
+
+<form method="POST">
+  <input type="text" name="name" placeholder="Adınız" required>
+  <select name="mood" required>
+    <option value="" disabled selected>Ruh Halinizi Seçin</option>
+    <option value="mutlu">Mutlu</option>
+    <option value="uzgun">Üzgün</option>
+    <option value="yorgun">Yorgun</option>
+    <option value="motive">Motive</option>
+    <option value="stresli">Stresli</option>
+    <option value="huzurlu">Huzurlu</option>
+    <option value="merakli">Meraklı</option>
+    <option value="neseli">Neşeli</option>
+    <option value="sakin">Sakin</option>
+  </select>
+  <input type="text" name="theme" placeholder="Tema">
+  <button type="submit">Gönder</button>
+</form>
+
+{% if response %}
+<div class="response-card" style="background:{{ bg_color }};">
+  {{ response }}
+</div>
+{% endif %}
+
+</body>
+</html>
